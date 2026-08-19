@@ -1,0 +1,61 @@
+/* Google Fonts must come BEFORE @import "tailwindcss" */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #4A1528;
+  --color-wine-light: #6B2040;
+  --color-wine-dark: #2D0C18;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E2C876;
+  --color-gold-dark: #9E7D30;
+  --color-cream: #FAF5ED;
+  --color-cream-dark: #F0E8D8;
+  --color-blush: #E8C4B8;
+  --color-blush-light: #F4DDD4;
+  --color-dark: #1A1208;
+  --color-warm-white: #FDF8F2;
+
+  --font-kannada: 'Noto Sans Kannada', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  --shadow-warm: 0 4px 24px rgba(74, 21, 40, 0.15);
+  --shadow-gold: 0 4px 24px rgba(201, 168, 76, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-kannada);
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-kannada { font-family: var(--font-kannada); }
+.font-display { font-family: var(--font-display); }
+
+/* Music equalizer bar animation */
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.8s ease-in-out infinite;
+}
