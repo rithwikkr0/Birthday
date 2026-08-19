@@ -3,26 +3,29 @@ import { Countdown } from '@/components/Countdown/Countdown'
 import { FamilyTree } from '@/components/FamilyTree/FamilyTree'
 import { Timeline } from '@/components/Timeline/Timeline'
 import { MemoryGallery } from '@/components/MemoryGallery/MemoryGallery'
-import { NewHouse } from '@/components/NewHouse/NewHouse'
 import { Messages } from '@/components/Messages/Messages'
 import { BirthdayCake } from '@/components/BirthdayCake/BirthdayCake'
 import { FinalScene } from '@/components/FinalScene/FinalScene'
 import { Navigation } from '@/components/Navigation/Navigation'
 import { MusicPlayer } from '@/components/Music/MusicPlayer'
+import { ClickSparkles } from '@/components/ui/ClickSparkles'
 
 function App() {
   return (
     <>
+      {/* Global dynamic click sparkle particles */}
+      <ClickSparkles />
+
       {/* Music player — fixed overlay, auto-plays Neeti Mullai */}
       <MusicPlayer />
-      <main lang="kn">
+
+      <main lang="kn" className="relative">
         <Navigation />
         <Hero />
         <Countdown />
         <FamilyTree />
         <Timeline />
         <MemoryGallery />
-        <NewHouse />
         <Messages />
         <BirthdayCake />
         <FinalScene />

@@ -1,5 +1,5 @@
 /* Google Fonts must come BEFORE @import "tailwindcss" */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Caveat:wght@600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -18,9 +18,11 @@
 
   --font-kannada: 'Noto Sans Kannada', sans-serif;
   --font-display: 'Playfair Display', serif;
+  --font-hand: 'Caveat', cursive;
 
-  --shadow-warm: 0 4px 24px rgba(74, 21, 40, 0.15);
-  --shadow-gold: 0 4px 24px rgba(201, 168, 76, 0.3);
+  --shadow-warm: 0 8px 32px rgba(74, 21, 40, 0.2);
+  --shadow-gold: 0 8px 32px rgba(201, 168, 76, 0.35);
+  --shadow-3d: 0 20px 40px -15px rgba(26, 18, 8, 0.3), 0 0 15px rgba(201, 168, 76, 0.15);
 }
 
 * {
@@ -39,6 +41,111 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 3D Perspective and Card Flip System */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Retro Polaroid & Vintage Textures */
+.retro-polaroid {
+  background: #FFFDF9;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 10px 25px -3px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.retro-film-grain {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+.washi-tape {
+  background: rgba(226, 200, 118, 0.65);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2px);
+}
+
+.vintage-stamp {
+  border: 2px dashed #C9A84C;
+  background: rgba(201, 168, 76, 0.08);
+}
+
+/* Equalizer bar animation */
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.8s ease-in-out infinite;
+}
+
+/* Realistic Candle Flame Animation */
+@keyframes flicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 8px #FF9E00) drop-shadow(0 0 16px #FF5100);
+  }
+  25% {
+    transform: translateX(-50%) scale(1.05, 0.95) rotate(-1.5deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px #FFAA00) drop-shadow(0 0 20px #FF5E00);
+  }
+  50% {
+    transform: translateX(-50%) scale(0.95, 1.08) rotate(1.5deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 7px #FF8800) drop-shadow(0 0 14px #FF4400);
+  }
+  75% {
+    transform: translateX(-50%) scale(1.03, 0.97) rotate(-0.8deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 12px #FFCC00) drop-shadow(0 0 22px #FF6600);
+  }
+}
+
+.candle-flame-real {
+  animation: flicker 0.45s ease-in-out infinite alternate;
+}
+
+/* Smoke rising animation */
+@keyframes smokeRise {
+  0% {
+    opacity: 0.8;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate(calc(-50% + 8px), -24px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% - 12px), -55px) scale(2);
+  }
+}
+
+.smoke-puff {
+  animation: smokeRise 1.2s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -49,13 +156,4 @@ body {
 
 .font-kannada { font-family: var(--font-kannada); }
 .font-display { font-family: var(--font-display); }
-
-/* Music equalizer bar animation */
-@keyframes eq-bar {
-  0%, 100% { transform: scaleY(0.4); }
-  50% { transform: scaleY(1); }
-}
-.eq-bar {
-  transform-origin: bottom;
-  animation: eq-bar 0.8s ease-in-out infinite;
-}
+.font-hand { font-family: var(--font-hand); }
