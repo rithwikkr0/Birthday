@@ -112,7 +112,7 @@ export function FamilyTree() {
               ) : (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {photos.slice(0, 8).map(p => (
-                    <img key={p.id} src={`/photos/${p.filename}`} alt={p.captionKannada || 'ನೆನಪು'} className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
+                    <img key={p.id} src={`/photos/${p.filename}`} alt={p.titleKannada || 'ನೆನಪು'} className="w-full aspect-square object-cover rounded-xl" loading="lazy" />
                   ))}
                 </div>
               )}
