@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { ALL_32_PHOTOS, CHAPTER_CONFIG, type PhotoMeta } from '@/data/photos'
+import { ALL_PHOTOS, CHAPTER_CONFIG, type PhotoMeta } from '@/data/photos'
 import { RevealWrapper } from '@/components/ui/RevealWrapper'
 import { X, ChevronLeft, ChevronRight, Maximize2, RotateCw, Sparkles, Calendar, Tag, Image as ImageIcon } from 'lucide-react'
 
@@ -237,18 +237,18 @@ export function MemoryGallery() {
 
   // Lightbox handlers
   const currentIndex = selectedPhoto
-    ? ALL_32_PHOTOS.findIndex((p) => p.id === selectedPhoto.id)
+    ? ALL_PHOTOS.findIndex((p) => p.id === selectedPhoto.id)
     : -1
 
   const handleNext = () => {
-    if (currentIndex >= 0 && currentIndex < ALL_32_PHOTOS.length - 1) {
-      setSelectedPhoto(ALL_32_PHOTOS[currentIndex + 1])
+    if (currentIndex >= 0 && currentIndex < ALL_PHOTOS.length - 1) {
+      setSelectedPhoto(ALL_PHOTOS[currentIndex + 1])
     }
   }
 
   const handlePrev = () => {
     if (currentIndex > 0) {
-      setSelectedPhoto(ALL_32_PHOTOS[currentIndex - 1])
+      setSelectedPhoto(ALL_PHOTOS[currentIndex - 1])
     }
   }
 
@@ -279,13 +279,13 @@ export function MemoryGallery() {
         <RevealWrapper>
           <div className="text-center mb-10">
             <span className="font-display font-semibold text-xs tracking-widest text-[#C9A84C] uppercase border border-[#C9A84C]/40 px-3 py-1 rounded-full">
-              COMPLETE 32 PHOTO ALBUM
+              COMPLETE 38 PHOTO ALBUM
             </span>
             <h2 className="text-4xl md:text-6xl font-kannada font-bold mt-3 mb-4 text-[#4A1528]">
-              ಅಪ್ಪನ ೩೨ ಸುಂದರ ನೆನಪುಗಳು
+              ಅಪ್ಪನ ೩೮ ಸುಂದರ ನೆನಪುಗಳು
             </h2>
             <p className="font-kannada text-sm md:text-base text-[#6B5A47] max-w-2xl mx-auto">
-              ಎಲ್ಲಾ 32 ನೆನಪುಗಳನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ಜೋಡಿಸಲಾಗಿದೆ: ಸೋಲೋ ಚಿತ್ರಗಳು, ಕುಟುಂಬ, ಪವಿತ್ರ ದೇವಸ್ಥಾನಗಳು ಮತ್ತು ಪ್ರವಾಸದ ಸವಿ ಕ್ಷಣಗಳು.
+              ಎಲ್ಲಾ 38 ನೆನಪುಗಳನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ಜೋಡಿಸಲಾಗಿದೆ: ಸೋಲೋ ಚಿತ್ರಗಳು, ಕುಟುಂಬ, ಪವಿತ್ರ ದೇವಸ್ಥಾನಗಳು ಮತ್ತು ಪ್ರವಾಸದ ಸವಿ ಕ್ಷಣಗಳು.
             </p>
           </div>
         </RevealWrapper>
@@ -314,7 +314,7 @@ export function MemoryGallery() {
         {/* ========================================================================= */}
         <div className="space-y-24">
           {CHAPTER_CONFIG.map((chapter) => {
-            const chapterPhotos = ALL_32_PHOTOS.filter((p) => p.group === chapter.id)
+            const chapterPhotos = ALL_PHOTOS.filter((p) => p.group === chapter.id)
 
             return (
               <div key={chapter.id} id={`chapter-${chapter.id}`} className="scroll-mt-32">
@@ -412,7 +412,7 @@ export function MemoryGallery() {
 
               <div className="mt-4 px-6 py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-center flex items-center gap-3">
                 <span className="text-[#C9A84C] font-kannada text-xs font-bold">
-                  {currentIndex + 1} / {ALL_32_PHOTOS.length}
+                  {currentIndex + 1} / {ALL_PHOTOS.length}
                 </span>
                 <span className="text-white/40">•</span>
                 <span className="text-white font-kannada text-sm font-semibold">
@@ -421,7 +421,7 @@ export function MemoryGallery() {
               </div>
             </motion.div>
 
-            {currentIndex < ALL_32_PHOTOS.length - 1 && (
+            {currentIndex < ALL_PHOTOS.length - 1 && (
               <button
                 onClick={(e) => {
                   e.stopPropagation()

@@ -12,12 +12,12 @@ export interface PhotoMeta {
   notes: string
 }
 
-// All 32 photos organized into 4 ordered groups:
+// All 38 photos organized into 4 ordered groups:
 // 1. Solo (10 photos)
-// 2. Family (11 photos)
+// 2. Family (17 photos)
 // 3. Temples (4 photos)
 // 4. Trips / Outings (7 photos)
-export const ALL_32_PHOTOS: PhotoMeta[] = [
+export const ALL_PHOTOS: PhotoMeta[] = [
   // ==========================================
   // GROUP 1: SOLO / FATHER (10 photos)
   // ==========================================
@@ -113,8 +113,62 @@ export const ALL_32_PHOTOS: PhotoMeta[] = [
   },
 
   // ==========================================
-  // GROUP 2: FAMILY (11 photos)
+  // GROUP 2: FAMILY (17 photos)
   // ==========================================
+  {
+    id: 'photo-038',
+    filename: 'photo-038.jpg',
+    titleKannada: 'ದಂಪತಿ ಸಾಂಪ್ರದಾಯಿಕ ಭಾವಚಿತ್ರ',
+    group: 'family',
+    year: 2026,
+    quality: 5,
+    notes: 'ಮಂಜುನಾಥ್ ಮತ್ತು ಶೋಭಾರಾಣಿ ಅವರ ಸುಂದರ ಸಾಂಪ್ರದಾಯಿಕ ಉಡುಗೆಯ ಅಪರೂಪದ ದಂಪತಿ ಚಿತ್ರ.',
+  },
+  {
+    id: 'photo-033',
+    filename: 'photo-033.jpg',
+    titleKannada: 'ಅಪ್ಪ ಮತ್ತು ಹೆಣ್ಣುಮಕ್ಕಳು',
+    group: 'family',
+    year: 2025,
+    quality: 5,
+    notes: 'ಮನೆಯ ಸಂಭ್ರಮದಲ್ಲಿ ಅಪ್ಪ ಮತ್ತು ಮುದ್ದಿನ ಹೆಣ್ಣುಮಕ್ಕಳು (ಅಕ್ಟೋಬರ್ 2025).',
+  },
+  {
+    id: 'photo-037',
+    filename: 'photo-037.jpg',
+    titleKannada: 'ಹಬ್ಬದ ದಿನ ಹೆಣ್ಣುಮಕ್ಕಳ ಜೊತೆ',
+    group: 'family',
+    year: 2026,
+    quality: 5,
+    notes: 'ಸಾಂಪ್ರದಾಯಿಕ ಲಂಗ-ದಾವಣಿ ಉಡುಗೆಯಲ್ಲಿ ಹೆಣ್ಣುಮಕ್ಕಳೊಂದಿಗೆ ಅಪ್ಪನ ಹಬ್ಬದ ಕ್ಷಣ (ಜನವರಿ 2026).',
+  },
+  {
+    id: 'photo-036',
+    filename: 'photo-036.jpg',
+    titleKannada: 'ಸಾಂಪ್ರದಾಯಿಕ ಸಂಭ್ರಮದ ಕ್ಷಣ',
+    group: 'family',
+    year: 2026,
+    quality: 5,
+    notes: 'ಮನೆಯ ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಸಾಂಪ್ರದಾಯಿಕ ಸಂಭ್ರಮ (ಜನವರಿ 2026).',
+  },
+  {
+    id: 'photo-034',
+    filename: 'photo-034.jpg',
+    titleKannada: 'ಕುಟುಂಬದ ಹಿರಿಯರೊಂದಿಗೆ ಸಂಭ್ರಮ',
+    group: 'family',
+    year: 2026,
+    quality: 5,
+    notes: 'ಹಿರಿಯರು, ಮಕ್ಕಳು ಎಲ್ಲರೂ ಒಟ್ಟಾಗಿ ಕಳೆದ ಪ್ರೀತಿಯ ಕ್ಷಣ.',
+  },
+  {
+    id: 'photo-035',
+    filename: 'photo-035.jpg',
+    titleKannada: 'ಹಿರಿಯರ ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದ',
+    group: 'family',
+    year: 2026,
+    quality: 4,
+    notes: 'ಮನೆಯ ಹಿರಿಯರ ವಾತ್ಸಲ್ಯ ಮತ್ತು ಮಕ್ಕಳ ಮುದ್ದು ಕ್ಷಣ.',
+  },
   {
     id: 'photo-002',
     filename: 'photo-002.jpg',
@@ -323,6 +377,8 @@ export const ALL_32_PHOTOS: PhotoMeta[] = [
   },
 ]
 
+export const ALL_32_PHOTOS = ALL_PHOTOS // alias for backwards compatibility
+
 export const CHAPTER_CONFIG = [
   {
     id: 'solo' as const,
@@ -335,8 +391,8 @@ export const CHAPTER_CONFIG = [
   {
     id: 'family' as const,
     titleKannada: 'ಕುಟುಂಬ ಮತ್ತು ಆತ್ಮೀಯ ಕ್ಷಣಗಳು',
-    subtitleKannada: 'ಅಪ್ಪ, ಅಮ್ಮ ಮತ್ತು ಮೂವರು ಮುದ್ದಿನ ಹೆಣ್ಣುಮಕ್ಕಳ ಪ್ರೀತಿಯ ನೆನಪುಗಳು',
-    count: 11,
+    subtitleKannada: 'ಅಪ್ಪ, ಅಮ್ಮ ಮತ್ತು ಮುದ್ದಿನ ಹೆಣ್ಣುಮಕ್ಕಳ ಪ್ರೀತಿಯ ನೆನಪುಗಳು',
+    count: 17,
     badge: 'ಭಾಗ ೨',
     color: '#C9A84C',
   },
@@ -363,5 +419,5 @@ export function getPhotosByPerson(_personId: string): PhotoMeta[] {
 }
 
 export function getGalleryPhotos(): PhotoMeta[] {
-  return ALL_32_PHOTOS
+  return ALL_PHOTOS
 }
